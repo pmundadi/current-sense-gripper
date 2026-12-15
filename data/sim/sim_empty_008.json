@@ -1,0 +1,37 @@
+{
+ "run_id": "sim_empty_008",
+ "label": "empty",
+ "source": "sim",
+ "result": "no_contact",
+ "events": [
+  [
+   0.0,
+   "run_start",
+   ""
+  ],
+  [
+   500.0,
+   "close_cmd",
+   ""
+  ],
+  [
+   3000.0,
+   "release_cmd",
+   ""
+  ],
+  [
+   3800.0,
+   "run_end",
+   "no_contact"
+  ]
+ ],
+ "contact_deg": null,
+ "hold_deg": 9.936826579402316,
+ "hold_ma": 5.8149999999999995,
+ "hold_torque_nm": 5.1269929244927845e-05,
+ "block_nominal_mm": null,
+ "width_mm": null,
+ "friction": 0.9635355225050162,
+ "rail_friction": 0.21400204328803168,
+ "stall_torque": 0.17627426305059274
+}

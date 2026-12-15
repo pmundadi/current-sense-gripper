@@ -1,0 +1,12 @@
+{
+  "method": "Closed in 10 us steps onto each printed block. contact_us = command where the settled current starts its sustained rise, read off the step log (about +/-15 us, 0.4 mm).",
+  "assumes": "Nominal CAD block widths, not measured yet.",
+  "contacts": [
+    {"width_mm": 21.0, "contact_us": 1250, "pot_V": 1.41},
+    {"width_mm": 15.0, "contact_us": 1000, "pot_V": 1.15},
+    {"width_mm": 9.0, "contact_us": 750, "pot_V": 0.89}
+  ],
+  "empty_close": {"pulse_us": 525, "pot_V": 0.654, "contact": false},
+  "fit": {"us_per_mm": 41.67, "gap_0mm_us": 375, "gap_29.3mm_us": 1597},
+  "open_item": "A hand-set 30 mm gap read 1.94 V (~1796 us); the fit puts 30 mm at ~1625 us."
+}

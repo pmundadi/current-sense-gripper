@@ -1,0 +1,16 @@
+# docker compose up                 -> driver on the MuJoCo sim
+# BACKEND=mock docker compose up    -> driver on the fake Pico
+# BACKEND=real PORT=socket://host.docker.internal:7777 docker compose up
+#                                   -> driver on the real Pico, via serial_bridge.py (Mac)
+services:
+  gripper:
+    build: .
+    image: gripper-ros
+    volumes:
+      - ..:/repo:ro            # firmware + sim code, read-only
+    command: >
+      ros2 run gripper_driver gripper_driver --ros-args
+      -p backend:=${BACKEND:-sim} -p scene:=${SCENE:-grasp} -p port:=${PORT:-auto}
+    # Linux only, real Pico: uncomment to pass the USB port into the container
+    # devices:
+    #   - /dev/ttyACM0:/dev/ttyACM0

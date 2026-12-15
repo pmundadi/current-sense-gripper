@@ -1,0 +1,51 @@
+{
+  "note": "INTERIM, built 2026-12-10 without calipers: angle = commanded pulse, scaled from contact on the nominal 9/15/21 mm blocks; pot = settled reading at ~6 mA (the 10.2 deg point is the 500 us end from the empty stall-test closes). Replace with `calibrate.py sweep`.",
+  "table": [
+    {
+      "deg": 10.2,
+      "pot_raw": 381.1,
+      "gap_mm": null,
+      "gap_mm_theory": 2.99
+    },
+    {
+      "deg": 30.7,
+      "pot_raw": 549.4,
+      "gap_mm": null,
+      "gap_mm_theory": 9.0
+    },
+    {
+      "deg": 51.2,
+      "pot_raw": 710.3,
+      "gap_mm": null,
+      "gap_mm_theory": 15.01
+    },
+    {
+      "deg": 71.6,
+      "pot_raw": 866.6,
+      "gap_mm": null,
+      "gap_mm_theory": 20.99
+    },
+    {
+      "deg": 85.0,
+      "pot_raw": 970.6,
+      "gap_mm": null,
+      "gap_mm_theory": 24.92
+    },
+    {
+      "deg": 100.0,
+      "pot_raw": 1083.0,
+      "gap_mm": null,
+      "gap_mm_theory": 29.32
+    }
+  ],
+  "grasp_window_deg": [
+    18.0,
+    82.0
+  ],
+  "updated": "2026-12-10 interim",
+  "fit": {
+    "deg_per_count": 0.12812913881520324,
+    "deg_at_zero": -39.282833689357005,
+    "max_residual_deg": 0.7
+  }
+}

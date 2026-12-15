@@ -1,0 +1,72 @@
+{
+  "run_id": "real_grasp_012",
+  "label": "grasp",
+  "width_mm": 15.0,
+  "result": "contact",
+  "saved": "2026-12-11 00:38:30",
+  "events": [
+    {
+      "t_ms": 0.0,
+      "name": "run_start",
+      "value": ""
+    },
+    {
+      "t_ms": 500.0,
+      "name": "close_cmd",
+      "value": ""
+    },
+    {
+      "t_ms": 755.0,
+      "name": "contact",
+      "value": "40.53"
+    },
+    {
+      "t_ms": 755.0,
+      "name": "hold_cmd",
+      "value": "40.53"
+    },
+    {
+      "t_ms": 1756.4,
+      "name": "release_cmd",
+      "value": ""
+    },
+    {
+      "t_ms": 2560.0,
+      "name": "run_end",
+      "value": "contact"
+    }
+  ],
+  "rate_hz": 200.1,
+  "max_gap_ms": 9.599999999999909,
+  "samples": 512,
+  "firmware": {
+    "LOOP_HZ": "200",
+    "OPEN_DEG": "100.0",
+    "PULSE_CLOSED_US": "375",
+    "PULSE_OPEN_US": "1597",
+    "POT_RAW_CLOSED": "313",
+    "POT_RAW_OPEN": "1083",
+    "POT_COUNTS_PER_MA": "0.162",
+    "FEEDBACK_DIVIDER": "2.0",
+    "CLOSE_MARGIN_DEG": "3.0",
+    "CONTACT_MA": "280",
+    "STOPPED_DEG_PER_S": "100",
+    "CONTACT_BLANK_MS": "120",
+    "CONTACT_CONFIRM_MS": "60",
+    "HOLD_ENABLED": "True",
+    "HOLD_OFFSET_DEG": "0.0",
+    "STALL_MA": "350",
+    "STALL_CUTOFF_MS": "300",
+    "HARD_MAX_MA": "900",
+    "SETTLE_MS": "500",
+    "CLOSE_MS": "1500",
+    "HOLD_MS": "1000",
+    "RELEASE_MS": "800",
+    "CURRENT_AVG_N": "8",
+    "POT_SPEED_N": "16",
+    "INA219_CONFIG": "6623",
+    "SHUNT_OHMS": "0.1",
+    "sensor_ok": "True"
+  },
+  "calibration_updated": "2026-12-10 interim"
+}

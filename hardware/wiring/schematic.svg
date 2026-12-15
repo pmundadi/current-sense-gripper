@@ -1,0 +1,174 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1500' height='960' viewBox='0 0 1500 960' xmlns:c2pa="http://c2pa.org/manifest">
+<rect width='1500' height='960' fill='white'/>
+<text x='40' y='48' font-size='24' text-anchor='start' font-weight='bold' fill='#111' font-family='Helvetica, Arial, sans-serif'>Current-sensing gripper: schematic (P1.1)</text>
+<text x='40' y='74' font-size='14' text-anchor='start' font-weight='normal' fill='#444' font-family='Helvetica, Arial, sans-serif'>Pico reads servo current (INA219, I2C) and finger position (feedback pot, ADC), and drives the servo (PWM).</text>
+<rect x='1060' y='140' width='210' height='600' rx='4' fill='#f7f7f7' stroke='#111' stroke-width='2'/>
+<text x='1185.0' y='360' font-size='17' text-anchor='middle' font-weight='bold' fill='#111' font-family='Helvetica, Arial, sans-serif'>Raspberry Pi</text>
+<text x='1185.0' y='382' font-size='17' text-anchor='middle' font-weight='bold' fill='#111' font-family='Helvetica, Arial, sans-serif'>Pico  (U1)</text>
+<polyline points='1020,190 1060,190' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='1068' y='195' font-size='14' text-anchor='start' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>3V3(OUT)</text>
+<text x='1054' y='185' font-size='11' text-anchor='end' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif'>36</text>
+<polyline points='1020,250 1060,250' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='1068' y='255' font-size='14' text-anchor='start' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>GP16  I2C0 SDA</text>
+<text x='1054' y='245' font-size='11' text-anchor='end' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif'>21</text>
+<polyline points='1020,310 1060,310' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='1068' y='315' font-size='14' text-anchor='start' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>GP17  I2C0 SCL</text>
+<text x='1054' y='305' font-size='11' text-anchor='end' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif'>22</text>
+<polyline points='1020,430 1060,430' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='1068' y='435' font-size='14' text-anchor='start' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>GP15  PWM</text>
+<text x='1054' y='425' font-size='11' text-anchor='end' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif'>20</text>
+<polyline points='1020,530 1060,530' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='1068' y='535' font-size='14' text-anchor='start' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>GP26  ADC0</text>
+<text x='1054' y='525' font-size='11' text-anchor='end' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif'>31</text>
+<polyline points='1020,640 1060,640' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='1068' y='645' font-size='14' text-anchor='start' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>AGND</text>
+<text x='1054' y='635' font-size='11' text-anchor='end' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif'>33</text>
+<polyline points='1020,700 1060,700' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='1068' y='705' font-size='14' text-anchor='start' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>GND</text>
+<text x='1054' y='695' font-size='11' text-anchor='end' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif'>38</text>
+<polyline points='1270,250 1310,250' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='1262' y='255' font-size='14' text-anchor='end' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>USB</text>
+<polyline points='1270,560 1310,560' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='1262' y='565' font-size='14' text-anchor='end' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>GP14</text>
+<text x='1276' y='555' font-size='11' text-anchor='start' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif'>19</text>
+<text x='1165.0' y='722' font-size='12' text-anchor='middle' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif'>LED = onboard (GP25)</text>
+<polyline points='1310,250 1370,250' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='1376' y='246' font-size='14' text-anchor='start' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>to Mac</text>
+<text x='1376' y='264' font-size='12' text-anchor='start' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif'>(power + serial)</text>
+<polyline points='1310,560 1340,560 1340,590' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round' stroke-dasharray='6 4'/>
+<polyline points='1340,590 1340,600' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round' stroke-dasharray='6 4'/>
+<polyline points='1340,640 1340,650' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round' stroke-dasharray='6 4'/>
+<circle cx='1340' cy='602' r='3' fill='none' stroke='#111' stroke-width='2'/><circle cx='1340' cy='638' r='3' fill='none' stroke='#111' stroke-width='2'/>
+<polyline points='1352,604 1352,636' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round' stroke-dasharray='6 4'/>
+<polyline points='1352,620 1362,620' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round' stroke-dasharray='6 4'/>
+<polyline points='1340,650 1340,662' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='1326,662 1354,662' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='1331,667 1349,667' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='1336,672 1344,672' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='1368' y='615' font-size='13' text-anchor='start' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>S1 abort</text>
+<text x='1368' y='631' font-size='12' text-anchor='start' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif'>(optional)</text>
+<polyline points='1020,640 1000,640 1000,700' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='1020,700 1000,700 1000,730' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<circle cx='1000' cy='700' r='4.5' fill='#111'/>
+<polyline points='1000,730 1000,742' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='986,742 1014,742' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='991,747 1009,747' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='996,752 1004,752' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<rect x='560' y='150' width='190' height='230' rx='4' fill='#eef3ff' stroke='#111' stroke-width='2'/>
+<text x='655.0' y='257.0' font-size='16' text-anchor='middle' font-weight='bold' fill='#111' font-family='Helvetica, Arial, sans-serif'>INA219  (U2)</text>
+<text x='655.0' y='277.0' font-size='12' text-anchor='middle' font-weight='normal' fill='#444' font-family='Helvetica, Arial, sans-serif'>addr 0x40</text>
+<text x='655.0' y='293.0' font-size='12' text-anchor='middle' font-weight='normal' fill='#444' font-family='Helvetica, Arial, sans-serif'>R_shunt 0.1 Ω</text>
+<polyline points='750,190 790,190' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='742' y='195' font-size='14' text-anchor='end' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>VCC</text>
+<polyline points='750,250 790,250' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='742' y='255' font-size='14' text-anchor='end' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>SDA</text>
+<polyline points='750,310 790,310' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='742' y='315' font-size='14' text-anchor='end' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>SCL</text>
+<polyline points='750,350 790,350' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='742' y='355' font-size='14' text-anchor='end' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>GND</text>
+<polyline points='520,200 560,200' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='568' y='205' font-size='14' text-anchor='start' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>VIN+</text>
+<polyline points='520,330 560,330' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='568' y='335' font-size='14' text-anchor='start' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>VIN−</text>
+<polyline points='790,190 1020,190' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='860' y='183' font-size='12' text-anchor='start' font-weight='bold' fill='#b00' font-family='Helvetica, Arial, sans-serif'>3V3</text>
+<polyline points='790,250 1020,250' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='860' y='243' font-size='12' text-anchor='start' font-weight='bold' fill='#1f5fbf' font-family='Helvetica, Arial, sans-serif'>SDA</text>
+<polyline points='790,310 1020,310' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='860' y='303' font-size='12' text-anchor='start' font-weight='bold' fill='#b8860b' font-family='Helvetica, Arial, sans-serif'>SCL</text>
+<polyline points='790,350 810,350 810,370' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='810,370 810,382' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='796,382 824,382' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='801,387 819,387' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='806,392 814,392' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='655.0' y='402' font-size='11' text-anchor='middle' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif'>I2C pull-ups are on the breakout</text>
+<polyline points='520,200 150,200 150,260' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<circle cx='150' cy='290' r='30' fill='white' stroke='#111' stroke-width='2'/>
+<text x='150' y='284' font-size='20' text-anchor='middle' font-weight='bold' fill='#111' font-family='Helvetica, Arial, sans-serif'>+</text>
+<text x='150' y='308' font-size='20' text-anchor='middle' font-weight='bold' fill='#111' font-family='Helvetica, Arial, sans-serif'>−</text>
+<polyline points='150,320 150,350' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='150,350 150,362' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='136,362 164,362' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='141,367 159,367' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='146,372 154,372' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='108' y='282' font-size='15' text-anchor='end' font-weight='bold' fill='#111' font-family='Helvetica, Arial, sans-serif'>V1</text>
+<text x='108' y='300' font-size='13' text-anchor='end' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>5–6 V, ≥2 A</text>
+<text x='108' y='316' font-size='12' text-anchor='end' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif'>servo supply</text>
+<text x='230' y='192' font-size='12' text-anchor='start' font-weight='bold' fill='#b00' font-family='Helvetica, Arial, sans-serif'>+V_SUPPLY</text>
+<polyline points='520,330 420,330' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<circle cx='420' cy='330' r='4.5' fill='#111'/>
+<text x='432' y='350' font-size='12' text-anchor='start' font-weight='bold' fill='#b00' font-family='Helvetica, Arial, sans-serif'>SERVO_V+</text>
+<polyline points='420,330 330,330 330,400' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='330,400 330,425.0' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='330,435.0 330,460' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='314,425.0 346,425.0' fill='none' stroke='#111' stroke-width='2.5' stroke-linejoin='round'/>
+<path d='M314,439.0 Q330,431.0 346,439.0' fill='none' stroke='#111' stroke-width='2.5'/>
+<text x='350' y='421.0' font-size='16' text-anchor='start' font-weight='bold' fill='#111' font-family='Helvetica, Arial, sans-serif'>+</text>
+<polyline points='330,460 330,472' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='316,472 344,472' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='321,477 339,477' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='326,482 334,482' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='304' y='420' font-size='15' text-anchor='end' font-weight='bold' fill='#111' font-family='Helvetica, Arial, sans-serif'>C1</text>
+<text x='304' y='438' font-size='13' text-anchor='end' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>470–1000 µF</text>
+<text x='304' y='454' font-size='12' text-anchor='end' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif'>≥10 V, at servo</text>
+<path d='M500,214 L500,300' stroke='#c0392b' stroke-width='1.5' fill='none' marker-end='url(#ar)'/>
+<defs><marker id='ar' markerWidth='8' markerHeight='8' refX='4' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#c0392b'/></marker></defs>
+<text x='492' y='252' font-size='11' text-anchor='end' font-weight='normal' fill='#c0392b' font-family='Helvetica, Arial, sans-serif'>servo current</text>
+<text x='492' y='266' font-size='11' text-anchor='end' font-weight='normal' fill='#c0392b' font-family='Helvetica, Arial, sans-serif'>through shunt</text>
+<rect x='460' y='560' width='200' height='170' rx='4' fill='#fff6e8' stroke='#111' stroke-width='2'/>
+<text x='560.0' y='639.0' font-size='16' text-anchor='middle' font-weight='bold' fill='#111' font-family='Helvetica, Arial, sans-serif'>Servo  (M1)</text>
+<text x='560.0' y='659.0' font-size='12' text-anchor='middle' font-weight='normal' fill='#444' font-family='Helvetica, Arial, sans-serif'>Adafruit #1450</text>
+<text x='560.0' y='675.0' font-size='12' text-anchor='middle' font-weight='normal' fill='#444' font-family='Helvetica, Arial, sans-serif'>analog feedback</text>
+<polyline points='420,600 460,600' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='468' y='605' font-size='14' text-anchor='start' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>V+</text>
+<text x='416' y='592' font-size='11' text-anchor='end' font-weight='normal' fill='#c0392b' font-family='Helvetica, Arial, sans-serif'>red</text>
+<polyline points='420,690 460,690' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='468' y='695' font-size='14' text-anchor='start' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>GND</text>
+<text x='416' y='682' font-size='11' text-anchor='end' font-weight='normal' fill='#7b4a12' font-family='Helvetica, Arial, sans-serif'>brown</text>
+<polyline points='660,600 700,600' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='652' y='605' font-size='14' text-anchor='end' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>SIG</text>
+<text x='704' y='592' font-size='11' text-anchor='start' font-weight='normal' fill='#e67e00' font-family='Helvetica, Arial, sans-serif'>orange</text>
+<polyline points='660,690 700,690' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='652' y='695' font-size='14' text-anchor='end' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>FB</text>
+<text x='704' y='682' font-size='11' text-anchor='start' font-weight='normal' fill='#777' font-family='Helvetica, Arial, sans-serif'>white</text>
+<polyline points='420,600 420,600 420,330' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='420,690 420,690' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='420,690 400,690 400,720' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='400,720 400,732' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='386,732 414,732' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='391,737 409,737' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='396,742 404,742' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='700,600 960,600 960,430 1020,430' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='800' y='592' font-size='12' text-anchor='start' font-weight='bold' fill='#e67e00' font-family='Helvetica, Arial, sans-serif'>SERVO_PWM</text>
+<polyline points='700,690 720,690' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='720,690 740.0,690 743.3333333333334,699 750.0,681 756.6666666666666,699 763.3333333333334,681 770.0,699 776.6666666666666,681 780.0,690 800,690' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='760' y='672' font-size='13' text-anchor='middle' font-weight='bold' fill='#111' font-family='Helvetica, Arial, sans-serif'>R1  1 kΩ</text>
+<polyline points='800,690 990,690 990,530 1020,530' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<circle cx='840' cy='690' r='4.5' fill='#111'/>
+<circle cx='900' cy='690' r='4.5' fill='#111'/>
+<text x='918' y='682' font-size='12' text-anchor='start' font-weight='bold' fill='#2a9d3a' font-family='Helvetica, Arial, sans-serif'>FB_ADC</text>
+<polyline points='840,690 840,712.5 849,716.25 831,723.75 849,731.25 831,738.75 849,746.25 831,753.75 840,757.5 840,780' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round' stroke-dasharray='6 4'/>
+<polyline points='840,780 840,792' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='826,792 854,792' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='831,797 849,797' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='836,802 844,802' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='826' y='742' font-size='13' text-anchor='end' font-weight='bold' fill='#111' font-family='Helvetica, Arial, sans-serif'>R2</text>
+<text x='826' y='758' font-size='12' text-anchor='end' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>10 kΩ</text>
+<text x='826' y='774' font-size='11' text-anchor='end' font-weight='normal' fill='#b00' font-family='Helvetica, Arial, sans-serif'>DNP</text>
+<polyline points='900,690 900,730.0' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round' stroke-dasharray='6 4'/>
+<polyline points='900,740.0 900,780' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round' stroke-dasharray='6 4'/>
+<polyline points='884,730.0 916,730.0' fill='none' stroke='#111' stroke-width='2.5' stroke-linejoin='round' stroke-dasharray='6 4'/>
+<polyline points='884,740.0 916,740.0' fill='none' stroke='#111' stroke-width='2.5' stroke-linejoin='round' stroke-dasharray='6 4'/>
+<polyline points='900,780 900,792' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='886,792 914,792' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='891,797 909,797' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='896,802 904,802' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<text x='922' y='732' font-size='12' text-anchor='start' font-weight='normal' fill='#111' font-family='Helvetica, Arial, sans-serif'>C2 100 nF</text>
+<text x='922' y='748' font-size='11' text-anchor='start' font-weight='normal' fill='#b00' font-family='Helvetica, Arial, sans-serif'>DNP</text>
+<text x='40' y='830' font-size='15' text-anchor='start' font-weight='bold' fill='#111' font-family='Helvetica, Arial, sans-serif'>Notes</text>
+<text x='40' y='852' font-size='13' text-anchor='start' font-weight='normal' fill='#333' font-family='Helvetica, Arial, sans-serif'>1.  All grounds are one net: supply −, servo brown, INA219 GND, Pico GND/AGND. Without it the PWM and ADC have no reference.</text>
+<text x='40' y='872' font-size='13' text-anchor='start' font-weight='normal' fill='#333' font-family='Helvetica, Arial, sans-serif'>2.  Servo power never touches the Pico (not VBUS, not VSYS). The Pico runs from USB; the servo runs from V1.</text>
+<text x='40' y='892' font-size='13' text-anchor='start' font-weight='normal' fill='#333' font-family='Helvetica, Arial, sans-serif'>3.  INA219 is high side: shunt sits between V1+ and servo V+, so it measures the servo’s supply current only.</text>
+<text x='40' y='912' font-size='13' text-anchor='start' font-weight='normal' fill='#333' font-family='Helvetica, Arial, sans-serif'>4.  Fit R2 only if FB measures above 3.0 V at either end of travel: then R1 = 10 kΩ, R2 = 10 kΩ (FB halved, set FEEDBACK_DIVIDER = 2).</text>
+<text x='40' y='932' font-size='13' text-anchor='start' font-weight='normal' fill='#333' font-family='Helvetica, Arial, sans-serif'>5.  Dashed = optional / do not populate (DNP) unless needed.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplZWFlN2Q1ZS0zYTU3LTQwNzgtYjNlMC1lN2YyOGI3M2U3NWMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaF5LHLSUNd3ESf2jocgKGTQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0ZTIwMDJlMS0wNGEyLTRlNGMtODFiNC02YTM3MzJlNDM5MDhscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoCrfg2VFhtowMuEJ96SE9ZQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggymQg3qPnJWI8oSThdjYwvzEEWi+nq0uUg0YPxt05kkGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaEfZIliE9Uwb/+6X1craAI8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIORCpz7D9S3nuuLaAu9FDuslYAlO7N2sYIt0BwYXjV6/ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GVe1Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmVlYWU3ZDVlLTNhNTctNDA3OC1iM2UwLWU3ZjI4YjczZTc1Yy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjFkMTg5MGNmLWIzMWQtNDVmMS1hMDI1LTlkMzc4YmY0MzQwYnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDKZCDeo+clYjyhJOF2NjC/MQRaL6erS5SDRg/G3TmSQaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggE+xqJjapWW+CH4nvO8lhO20csScwVpP93C39Q7Pqs7KiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg0KILWTMh/x1qzRWe8RrdZ36dTjs7+AhhPH+9TMvt29J0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQEtaT90GWkAR0b9KS5W1Hx/trnFuF6CCGQnW6cyQV6qucHB8x4mQDSitA37+CylG1RhBRtZ7cqA23MSmyULo6As=</c2pa:manifest></metadata></svg>

@@ -1,0 +1,47 @@
+{
+ "run_id": "sim_grasp_011",
+ "label": "grasp",
+ "source": "sim",
+ "result": "contact",
+ "events": [
+  [
+   0.0,
+   "run_start",
+   ""
+  ],
+  [
+   500.0,
+   "close_cmd",
+   ""
+  ],
+  [
+   750.0,
+   "contact",
+   "61.60"
+  ],
+  [
+   750.0,
+   "hold_cmd",
+   "61.60"
+  ],
+  [
+   1750.0,
+   "release_cmd",
+   ""
+  ],
+  [
+   2550.0,
+   "run_end",
+   "contact"
+  ]
+ ],
+ "contact_deg": 61.6,
+ "hold_deg": 65.11903616122841,
+ "hold_ma": 192.075,
+ "hold_torque_nm": 0.058688579297490585,
+ "block_nominal_mm": 21.0,
+ "width_mm": 20.858,
+ "friction": 1.1723057889154114,
+ "rail_friction": 0.20290380547352133,
+ "stall_torque": 0.19018019125557079
+}

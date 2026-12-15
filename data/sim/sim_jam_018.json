@@ -1,0 +1,47 @@
+{
+ "run_id": "sim_jam_018",
+ "label": "jam",
+ "source": "sim",
+ "result": "contact",
+ "events": [
+  [
+   0.0,
+   "run_start",
+   ""
+  ],
+  [
+   500.0,
+   "close_cmd",
+   ""
+  ],
+  [
+   710.0,
+   "contact",
+   "83.69"
+  ],
+  [
+   710.0,
+   "hold_cmd",
+   "83.69"
+  ],
+  [
+   1710.0,
+   "release_cmd",
+   ""
+  ],
+  [
+   2510.0,
+   "run_end",
+   "contact"
+  ]
+ ],
+ "contact_deg": 83.69,
+ "hold_deg": 86.73974243772241,
+ "hold_ma": 181.77499999999995,
+ "hold_torque_nm": 0.051059912603334645,
+ "block_nominal_mm": null,
+ "width_mm": 27.132,
+ "friction": 1.018458472903624,
+ "rail_friction": 0.16872258724910338,
+ "stall_torque": 0.17555232179907967
+}
