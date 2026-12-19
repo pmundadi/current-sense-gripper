@@ -43,7 +43,7 @@ C_SDA, C_SCL, C_PWM, C_FB, C_ADC = '#1e63d6', '#f2c200', '#ff8c1a', '#f4f4f4', '
 a(f"<svg xmlns='http://www.w3.org/2000/svg' width='{W}' height='{H}' viewBox='0 0 {W} {H}'>")
 a(f"<rect width='{W}' height='{H}' fill='#ffffff'/>")
 text(40, 46, 'Current-sensing gripper: breadboard wiring (P1.1)', 24, weight='bold')
-text(40, 72, 'Full-size 830-point breadboard. Pico straddles the center gap, USB to the left. Wire colors match the legend; match the INA219 by its printed pin names.', 13, color='#444')
+text(40, 72, 'Full-size 830-point breadboard. Pico straddles the center gap, USB to the left. Wire colors match the legend; INA219 = Adafruit STEMMA QT board, header order VIN+ VIN− SDA SCL GND VCC.', 13, color='#444')
 
 # ---------------- breadboard ----------------
 bx0, bx1 = X(1) - 30, X(63) + 30
@@ -100,44 +100,64 @@ for c in range(PC0, PC1+1):
     text(X(c)+4, ROW['c']+12, names[tp], 7.5, 'end', 'bold' if tp in used else 'normal', '#ffffff' if tp in used else '#bfe3c9', rot=-90)
     text(X(c)+4, ROW['h']-12, names[bp], 7.5, 'start', 'bold' if bp in used else 'normal', '#ffffff' if bp in used else '#bfe3c9', rot=-90)
 
-# ---------------- INA219 (header row e, cols 29-34) ----------------
-INA = {'VCC': 29, 'GND': 30, 'SCL': 31, 'SDA': 32, 'VIN−': 33, 'VIN+': 34}
+# ---------------- INA219 (Adafruit STEMMA QT version, header row e, cols 29-34) ----------------
+# Header order on this board, left to right with the screw terminal facing you: VIN+ VIN- SDA SCL GND VCC
+INA = {'VIN+': 29, 'VIN−': 30, 'SDA': 31, 'SCL': 32, 'GND': 33, 'VCC': 34}
 ix0, ix1 = X(29) - 13, X(34) + 13
 iy0, iy1 = ROW['e'] - 12, ROW['h'] + 8
-a(f"<rect x='{ix0}' y='{iy0}' width='{ix1-ix0}' height='{iy1-iy0}' rx='4' fill='#5b3fa0' stroke='#36246a' stroke-width='2'/>")
-a(f"<rect x='{X(30)}' y='{ROW['g']-2}' width='34' height='20' fill='#2a7fd4' stroke='#14467a'/>")  # screw terminal
-a(f"<rect x='{X(32)+4}' y='{ROW['f']-14}' width='22' height='10' fill='#ddd'/>")  # shunt
-text(X(32)+15, ROW['f']+8, 'R100', 7, 'middle', color='#fff')
-text(X(29)-4, ROW['h']+2, 'INA219', 11, 'start', 'bold', '#fff')
+a(f"<rect x='{ix0}' y='{iy0}' width='{ix1-ix0}' height='{iy1-iy0}' rx='4' fill='#1b1b1b' stroke='#000' stroke-width='2'/>")
+for sxq in (ix0-4, ix1-6):  # STEMMA QT connectors (unused)
+    a(f"<rect x='{sxq}' y='{ROW['f']-12}' width='10' height='30' rx='1.5' fill='#f2efe6' stroke='#bbb'/>")
+a(f"<rect x='{X(32)+2}' y='{ROW['f']-16}' width='20' height='10' fill='#ddd'/>")  # shunt
+text(X(32)+12, ROW['f']+4, 'R100', 7, 'middle', color='#fff')
+TX0, TX1 = X(29.6), X(32.4)
+TY0, TY1 = ROW['h'] - 10, ROW['h'] + 16
+a(f"<rect x='{TX0}' y='{TY0}' width='{TX1-TX0}' height='{TY1-TY0}' rx='2' fill='#3aa35a' stroke='#1d6a35' stroke-width='1.5'/>")
+SCR_P, SCR_M = (X(30.3), ROW['h']+3), (X(31.7), ROW['h']+3)
+for p in (SCR_P, SCR_M):
+    a(f"<circle cx='{p[0]}' cy='{p[1]}' r='8' fill='#9fd8ae' stroke='#1d6a35' stroke-width='1.5'/>")
+    a(f"<line x1='{p[0]-5}' y1='{p[1]+5}' x2='{p[0]+5}' y2='{p[1]-5}' stroke='#1d6a35' stroke-width='2'/>")
+text(SCR_P[0], TY0-4, 'VIN+', 7.5, 'middle', 'bold', '#fff'); text(SCR_M[0], TY0-4, 'VIN−', 7.5, 'middle', 'bold', '#fff')
+text(X(34)+6, ROW['h']+4, 'INA219', 10, 'start', 'bold', '#fff', rot=-90)
 for n, c in INA.items():
     x, y = h(c, 'e')
-    a(f"<circle cx='{x}' cy='{y}' r='5' fill='#ffd54f' stroke='#8a6d00' stroke-width='1'/>")
-    text(x+4, y+12, n, 8, 'end', 'bold', '#fff', rot=-90)
+    unused = n.startswith('VIN')
+    a(f"<circle cx='{x}' cy='{y}' r='5' fill='{'#bdbdbd' if unused else '#ffd54f'}' stroke='#8a6d00' stroke-width='1'/>")
+    text(x+4, y+12, n, 8, 'end', 'bold', '#9a9a9a' if unused else '#fff', rot=-90)
 
-# ---------------- R1 (row b, cols 2 -> 6) ----------------
+# ---------------- feedback divider: R1 (row b, cols 2 -> 6) and R2 (row d, cols 6 -> 3) ----------------
+# 11k / 11k: servo white (col 2) -> R1 -> col 6 (to GP26) -> R2 -> col 3 -> jumper to top GND rail
+BANDS_11K = ['#8b4513', '#8b4513', '#ff8c1a', '#c9a227']  # brown brown orange gold = 11k
+def resistor(pa, pb):
+    a(f"<line x1='{pa[0]}' y1='{pa[1]}' x2='{pb[0]}' y2='{pb[1]}' stroke='#888' stroke-width='2.5'/>")
+    mx = (pa[0]+pb[0])/2
+    a(f"<rect x='{mx-20}' y='{pa[1]-7}' width='40' height='14' rx='6' fill='#e8c99b' stroke='#9b7b4a'/>")
+    for i, colr in enumerate(BANDS_11K):
+        a(f"<rect x='{mx-14+i*8}' y='{pa[1]-7}' width='3.5' height='14' fill='{colr}'/>")
+    for p in (pa, pb): a(f"<circle cx='{p[0]}' cy='{p[1]}' r='3' fill='#888'/>")
+    return mx
 r1a, r1b = h(2, 'b'), h(6, 'b')
-a(f"<line x1='{r1a[0]}' y1='{r1a[1]}' x2='{r1b[0]}' y2='{r1b[1]}' stroke='#888' stroke-width='2.5'/>")
-rx = (r1a[0]+r1b[0])/2
-a(f"<rect x='{rx-20}' y='{r1a[1]-7}' width='40' height='14' rx='6' fill='#e8c99b' stroke='#9b7b4a'/>")
-for i, colr in enumerate(['#8b4513', '#111', '#e53935', '#c9a227']):  # brown black red gold = 1k
-    a(f"<rect x='{rx-14+i*8}' y='{r1a[1]-7}' width='3.5' height='14' fill='{colr}'/>")
-for p in (r1a, r1b): a(f"<circle cx='{p[0]}' cy='{p[1]}' r='3' fill='#888'/>")
+rx = resistor(r1a, r1b)
+r2a, r2b = h(3, 'd'), h(6, 'd')
+r2x = resistor(r2a, r2b)
 
 # ---------------- wires: Pico power ----------------
 curve(h(11+1, 'a'), h(11, 't3'), C_3V3)                  # 3V3(OUT) pin36 col12 -> 3V3 rail
 curve(h(10, 'a'), h(9, 'tg'), C_GND)                     # GND pin38 col10 -> GND rail
 curve(h(15, 'a'), h(14, 'tg'), C_GND)                    # AGND pin33 col15 -> GND rail
 # INA power + I2C
-curve(h(29, 'a'), h(28, 't3'), C_3V3)
-curve(h(30, 'a'), h(31, 'tg'), C_GND)
-curve(h(26, 'a'), h(31, 'c'), C_SCL, lift=-4)
-curve(h(27, 'b'), h(32, 'd'), C_SDA, lift=-4)
-# GP26 -> R1 (arc over the top of the board)
+curve(h(34, 'a'), h(35, 't3'), C_3V3)                    # INA VCC -> 3V3 rail
+curve(h(33, 'a'), h(33, 'tg'), C_GND)                    # INA GND -> GND rail
+curve(h(26, 'a'), h(32, 'b'), C_SCL, lift=10)            # GP17 -> SCL
+curve(h(27, 'b'), h(31, 'c'), C_SDA, lift=2)             # GP16 -> SDA
+# R2 low end (col 3) -> top GND rail
+curve(h(3, 'a'), h(3, 'tg'), C_GND)
+# GP26 -> divider midpoint, col 6 (arc over the top of the board)
 g0 = h(17, 'a'); g1 = h(6, 'a')
 wire([g0, (g0[0], BY-26), (g1[0], BY-26), g1], C_ADC)
 # VIN- -> SERVO V+ rail (around right side of INA)
-v0 = h(33, 'b'); v1 = h(37, 'bs')
-curve(v0, v1, C_SV, c1=(X(36.5), ROW['b']), c2=(X(37), ROW['h']))
+# VIN- screw -> SERVO V+ rail (straight down)
+curve(SCR_M, h(33, 'bs'), C_SV, c1=(SCR_M[0], ROW['j']), c2=(X(33), ROW['j']+10))
 # GND bridge top <-> bottom rails at col 62
 wire([h(62, 'tg'), (X(62)+0, BY+60), (X(62), BOARD_BOT-30), h(62, 'bg')], C_GND)
 
@@ -148,7 +168,11 @@ a(f"<rect x='{sx-4}' y='{sy-6}' width='26' height='22' fill='#2a7fd4'/><rect x='
 text(sx+9, sy-12, '+', 15, 'middle', 'bold', '#ff6b6b'); text(sx+43, sy-12, '−', 15, 'middle', 'bold', '#9ec5ff')
 text(sx+66, sy-20, '5–6 V servo', 11, 'start', 'bold', '#fff'); text(sx+66, sy-6, 'supply / DC jack', 10, 'start', color='#ddd')
 text(sx+66, sy+8, 'adapter (≥2 A)', 10, 'start', color='#ddd')
-curve((sx+9, sy+10), h(34, 'a'), C_SV, c1=(sx+9, sy+90), c2=(X(34), ROW['a']-70))
+# supply + -> VIN+ screw: down the right side of the INA219, in under the terminal
+yy = ROW['j'] + 11
+wire([(sx+9, sy+10), (sx+9, BY-40), (X(37.5), BY-40), (X(37.5), yy), (SCR_P[0], yy), SCR_P], C_SV, ends=False)
+for p in ((sx+9, sy+10), SCR_P):
+    a(f"<circle cx='{p[0]:.1f}' cy='{p[1]:.1f}' r='4.2' fill='{C_SV}' stroke='#222' stroke-width='1.3'/>")
 curve((sx+43, sy+10), h(49, 'tg'), C_GND, c1=(sx+43, sy+60), c2=(X(49), TOP_GND-40))
 
 # ---------------- servo (below board) ----------------
@@ -172,23 +196,13 @@ wp = [(sbx+20, sby), (sbx+20, sby-22), (X(2), sby-22), h(2, 'e')]
 wire(wp, C_FB, outline='#555')
 text(X(2)+10, sby-30, 'white feedback wire (pot)', 11, color='#444')
 
-# ---------------- C1 across bottom rails (col 31) ----------------
-cp, cn = h(31, 'bs'), h(31, 'bg')
-ccx, ccy = X(32.6), BOT_GND + 40
-a(f"<line x1='{cp[0]}' y1='{cp[1]}' x2='{ccx-6}' y2='{ccy-14}' stroke='#888' stroke-width='2.5'/>")
-a(f"<line x1='{cn[0]}' y1='{cn[1]}' x2='{ccx+6}' y2='{ccy-14}' stroke='#888' stroke-width='2.5'/>")
-for p in (cp, cn): a(f"<circle cx='{p[0]}' cy='{p[1]}' r='3' fill='#888'/>")
-a(f"<rect x='{ccx-14}' y='{ccy-16}' width='28' height='40' rx='5' fill='#1f2f6b' stroke='#0d1636'/>")
-a(f"<rect x='{ccx+5}' y='{ccy-16}' width='9' height='40' fill='#c7cbe0'/>")
-text(ccx+9.5, ccy+6, '−', 11, 'middle', 'bold', '#1f2f6b')
-
 # ---------------- callouts ----------------
 def callout(x, y, lines, tx, ty, anchor='start'):
     a(f"<line x1='{x}' y1='{y}' x2='{tx}' y2='{ty}' stroke='#777' stroke-width='1' stroke-dasharray='3 3'/>")
     for i, l in enumerate(lines):
         text(tx + (4 if anchor == 'start' else -4), ty + 4 + i*15, l, 12, anchor, 'bold' if i == 0 else 'normal', '#222' if i == 0 else '#555')
-callout(rx, r1a[1]-8, ['R1  1 kΩ (brown-black-red)', 'feedback → ADC protection'], X(1), BY-62)
-callout(ccx+14, ccy, ['C1  470–1000 µF, ≥10 V', 'stripe (−) to GND rail, + to SERVO V+'], X(36), ccy+30)
+callout(rx, r1a[1]-8, ['R1, R2  11 kΩ each (brown-brown-orange)', 'divider: halves the pot voltage for the ADC'], X(1), BY-62)
+callout(X(37.5)+3, ROW['f'], ['Servo power uses the screw terminal', 'left screw VIN+ ← supply +,  right screw VIN− → SERVO V+ rail', 'header VIN+/VIN− pins stay empty'], X(53.5), BY-78)
 callout(X(62), BY+180, ['GND bridge', 'joins both GND rails'], X(55), BOARD_BOT+60)
 
 # ---------------- legend ----------------
@@ -200,10 +214,10 @@ rows = [
  (C_GND, 'Pico GND pin 38, AGND pin 33, INA219 GND → GND rail; supply −'),
  (C_SCL, 'Pico GP17 (pin 22) → INA219 SCL'),
  (C_SDA, 'Pico GP16 (pin 21) → INA219 SDA'),
- (C_SV,  'Supply + → INA219 VIN+;  INA219 VIN− → SERVO V+ rail → servo red'),
+ (C_SV,  'Supply + → terminal VIN+;  terminal VIN− → SERVO V+ rail → servo red'),
  (C_PWM, 'Pico GP15 (pin 20) → servo orange (signal)'),
  ('#6d3b12', 'Servo brown → GND rail (bottom)'),
- (C_ADC, 'Pico GP26 / ADC0 (pin 31) → R1 → servo white (feedback)'),
+ (C_ADC, 'Pico GP26 / ADC0 (pin 31) → divider midpoint (R1 → servo white, R2 → GND)'),
  ('#222', 'GND bridge between top and bottom GND rails'),
 ]
 for i, (colr, s) in enumerate(rows):
@@ -215,7 +229,8 @@ for i, (colr, s) in enumerate(rows):
 wy = BOARD_BOT + 400
 warn = ['Never connect the servo supply to the Pico (VBUS/VSYS). Pico runs from USB only.',
         'Full-size boards often split each rail in the middle: if the colored line has a break, bridge it.',
-        'R2 (10 kΩ, only if feedback > 3.0 V): from column 6 to the GND rail, and swap R1 to 10 kΩ.',
+        'Feedback divider: R1 11 kΩ col 2 → col 6, R2 11 kΩ col 6 → col 3, jumper col 3 → GND rail. FEEDBACK_DIVIDER = 2.0.',
+        'No bulk capacitor on this build. Add 470–1000 µF across the bottom rails only if the Pico resets or SERVO V+ drops below 4.7 V.',
         'Optional abort button S1: between column 26 (GP14, row i or j) and the bottom GND rail.']
 for i, s in enumerate(warn):
     text(40, wy + i*20, f'• {s}', 12.5, color='#8b0000' if i == 0 else '#333', weight='bold' if i == 0 else 'normal')

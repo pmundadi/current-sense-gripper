@@ -28,10 +28,9 @@ F, B = pcbnew.F_Cu, pcbnew.B_Cu
 # ref: (x, y, rotation) of footprint origin (pad 1)
 PLACE = {
     'U1': (3.5, 42.0, 90),      # Pico: USB at left edge, pins 1-20 on the lower row, 21-40 upper row
-    'U2': (60.0, 9.5, 90),      # INA219 socket, pins 1..6 left->right; STEMMA QT breakout plugs in body-down (toward C1)
+    'U2': (60.0, 9.5, 90),      # INA219 socket, pins 1..6 left->right; STEMMA QT breakout plugs in body-down over the marked area
     'J1': (88.0, 22.0, 90),     # screw terminal, wire entry faces the right edge; pad 1 = +
     'J2': (72.70, 55.0, 270),   # servo header: pin1 GND (right) .. pin4 FB (left)
-    'C1': (70.16, 42.0, 0),     # + pad sits on the VSERVO trace
     'R1': (61.0, 57.5, 180),
     'R2': (47.5, 57.5, 90),
     'C2': (36.5, 57.5, 90),
@@ -64,7 +63,7 @@ ROUTES = [
 ]
 
 SILK = [  # text, x, y, size, angle
-    ('GRIPPER CARRIER  rev B', 30.0, 7.0, 1.5, 0),
+    ('GRIPPER CARRIER  rev C', 30.0, 7.0, 1.5, 0),
     ('Pico on 2x 1x20 female sockets, USB this side', 28.0, 11.0, 1.0, 0),
     ('INA219 BREAKOUT', 67.0, 22.5, 1.0, 0),
     ('breakout body over this area', 67.0, 25.0, 0.8, 0),

@@ -22,14 +22,14 @@ A hobby servo draws more current the harder it pushes. If you close the fingers 
 | Raspberry Pi Pico (MicroPython) | Runs the 200 Hz control loop and streams data over USB. |
 | INA219 breakout (Adafruit STEMMA QT) | Measures servo supply current through a 0.1 ohm shunt (range +/-3.2 A), over I2C. Wired high side: supply + -> VIN+ -> VIN- -> servo red. |
 | 5 V supply (4 A used) | Separate from USB so stall current can't brown out the Pico. Grounds are shared. |
-| 470-1000 uF capacitor (optional) | On the servo side of the shunt. Not fitted on the current build; add it if the Pico resets or the bus drops below 4.7 V. |
+| 2x 11 k resistors | Feedback divider: servo white -> 11 k -> GP26, 11 k from GP26 to GND. Halves the pot voltage for the 3.3 V ADC. |
 
 ### Pin map (`hardware/firmware/config.py`, `hardware/wiring/WIRING.md`)
 
 | Signal | Pico pin |
 |---|---|
 | Servo PWM (orange) | GP15, physical pin 20 |
-| Feedback pot (white), through R1 1 k | GP26 / ADC0, physical pin 31 |
+| Feedback pot (white), through the 11k/11k divider | GP26 / ADC0, physical pin 31 |
 | INA219 SDA | GP16, physical pin 21 (I2C0, 400 kHz) |
 | INA219 SCL | GP17, physical pin 22 |
 | INA219 address | 0x40 (A0, A1 open) |
@@ -37,7 +37,7 @@ A hobby servo draws more current the harder it pushes. If you close the fingers 
 | Abort button (optional, to GND) | GP14, physical pin 19, internal pull-up |
 | Status | onboard LED |
 
-The feedback wire goes through an 11k/11k divider on this build (`FEEDBACK_DIVIDER = 2.0`).
+The feedback wire goes through an 11k/11k divider (`FEEDBACK_DIVIDER = 2.0`). There is no bulk capacitor on the servo supply; add 470-1000 uF across it only if the Pico resets or the servo rail drops below 4.7 V. The PCB in `hardware/pcb/` (rev C, not built) matches this: 11k/11k divider, no C1.
 
 ---
 

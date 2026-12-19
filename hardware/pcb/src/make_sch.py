@@ -41,9 +41,8 @@ PARTS = [
      (251.46, 63.5), {'1': 'VIN', '2': 'GND'}, False),
     ('J2', 'Connector_Generic:Conn_01x04', 'Servo #1450: brn/red/org/wht', 'Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical',
      (254.0, 119.38), {'1': 'GND', '2': 'VSERVO', '3': 'SERVO_PWM', '4': 'FB_RAW'}, False),
-    ('C1', 'Device:C_Polarized', '1000uF 16V', 'Capacitor_THT:CP_Radial_D10.0mm_P5.00mm', (220.98, 119.38), {'1': 'VSERVO', '2': 'GND'}, False),
-    ('R1', 'Device:R', '1k (10k if divider)', R_FP, (182.88, 147.32), {'1': 'FB_RAW', '2': 'FB_ADC'}, False),
-    ('R2', 'Device:R', '10k (DNP)', R_VFP, (203.2, 147.32), {'1': 'FB_ADC', '2': 'GND'}, True),
+    ('R1', 'Device:R', '11k', R_FP, (182.88, 147.32), {'1': 'FB_RAW', '2': 'FB_ADC'}, False),
+    ('R2', 'Device:R', '11k', R_VFP, (203.2, 147.32), {'1': 'FB_ADC', '2': 'GND'}, False),
     ('C2', 'Device:C', '100nF (DNP)', 'Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm', (223.52, 147.32), {'1': 'FB_ADC', '2': 'GND'}, True),
     ('SW1', 'Switch:SW_Push', 'ABORT', 'Button_Switch_THT:SW_PUSH_6mm', (40.64, 160.02), {'1': 'ABORT_N', '2': 'GND'}, False),
     ('R5', 'Device:R', '330', R_VFP, (101.6, 154.94), {'1': 'LED_STATUS', '2': 'LED_STATUS_A'}, False),
@@ -61,15 +60,15 @@ PARTS = [
 
 NOTES = [
     ((20.32, 50.8), 'Servo supply (5-6 V) enters J1, goes through the INA219 shunt (VIN+ -> VIN-),\n'
-                    'then to C1 and the servo. The Pico runs from USB only: VSYS/VBUS are not connected,\n'
+                    'then straight to the servo (no bulk capacitor). The Pico runs from USB only: VSYS/VBUS are not connected,\n'
                     'so the servo supply can never back-feed the Mac. All grounds are one net.'),
-    ((88.9, 190.5), 'Feedback (white wire): FB_RAW -> R1 -> GP26/ADC0.\n'
-                       'If the white wire exceeds 3.0 V: fit R1 = 10k and R2 = 10k,\n'
-                       'set FEEDBACK_DIVIDER = 2 in firmware. C2 is an optional ADC filter.'),
+    ((88.9, 190.5), 'Feedback (white wire): FB_RAW -> R1 11k -> GP26/ADC0, R2 11k to GND.\n'
+                       'The divider halves the pot voltage: FEEDBACK_DIVIDER = 2.0 in firmware.\n'
+                       'C2 is an optional ADC filter, not fitted.'),
     ((20.32, 142.24), 'Abort: GP14 to GND, internal pull-up (active low).\n'
                       'Status LED on GP13 is extra (onboard GP25 LED still works).'),
     ((160.02, 40.64), 'U2 is the Adafruit STEMMA QT INA219 in a 1x6 socket. Its header reads VIN+ VIN- SDA SCL GND VCC,\n'
-                      'so it plugs in rotated 180 deg (body toward C1). Check before plugging in.\n'
+                      'so it plugs in rotated 180 deg (body over the marked area). Check before plugging in.\n'
                       'A0/A1 open -> 0x40. 0.1 ohm shunt -> +/-3.2 A.'),
 ]
 
@@ -84,7 +83,7 @@ def main():
         sym_cache[lid] = pins(parse(txt))
         lib_texts.append(txt.replace('(symbol "%s"' % name, '(symbol "%s"' % lid, 1))
     out.append('(kicad_sch (version 20230121) (generator eeschema)\n  (uuid %s)\n  (paper "A4")\n' % ROOT)
-    out.append('  (title_block (title "Gripper carrier board") (date "2026-12-08") (rev "B")\n'
+    out.append('  (title_block (title "Gripper carrier board") (date "2026-12-19") (rev "C")\n'
                '    (comment 1 "Pico + INA219 breakout + analog-feedback servo")\n'
                '    (comment 2 "DO NOT ORDER until the breadboard build (P1.1-P1.4) is proven")\n  )\n')
     out.append('  (lib_symbols\n' + '\n'.join('    ' + t.replace('\n', '\n  ') for t in lib_texts) + '\n  )\n')

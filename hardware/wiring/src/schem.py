@@ -117,14 +117,10 @@ text(SX-42, 282, 'V1', 15, 'end', 'bold'); text(SX-42, 300, '5–6 V, ≥2 A', 1
 text(SX-42, 316, 'servo supply', 12, 'end', color='#555')
 netlabel(230, 192, '+V_SUPPLY')
 
-# ---------------- Servo power node + C1 ----------------
+# ---------------- Servo power node (no bulk capacitor on the final build) ----------------
 NX = 420
 line([vinm, (NX, 330)]); dot(NX, 330)
 netlabel(NX+12, 350, 'SERVO_V+')
-CX = 330
-line([(NX, 330), (CX, 330), (CX, 400)]); 
-cap_v(CX, 400, 460, polar=True); gnd(CX, 460)
-text(CX-26, 420, 'C1', 15, 'end', 'bold'); text(CX-26, 438, '470–1000 µF', 13, 'end'); text(CX-26, 454, '≥10 V, at servo', 12, 'end', color='#555')
 # current arrow note
 a("<path d='M500,214 L500,300' stroke='#c0392b' stroke-width='1.5' fill='none' marker-end='url(#ar)'/>")
 a("<defs><marker id='ar' markerWidth='8' markerHeight='8' refX='4' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#c0392b'/></marker></defs>")
@@ -145,16 +141,14 @@ line([sg, (MX-40-0, 690)]); line([(MX-40, 690), (MX-60, 690), (MX-60, 720)]); gn
 
 # SIG -> GP15
 line([ss, (960, 600), (960, 430), p20]); netlabel(800, 592, 'SERVO_PWM', '#e67e00')
-# FB -> R1 -> GP26 ; optional R2, C2
+# FB -> R1 11k -> GP26, R2 11k to GND (divider, FEEDBACK_DIVIDER = 2.0)
 line([sf, (720, 690)])
 resistor_h(690, 720, 800)
-text(760, 672, 'R1  1 kΩ', 13, 'middle', 'bold')
-line([(800, 690), (990, 690), (990, 530), p31]); dot(840, 690); dot(900, 690)
+text(760, 672, 'R1  11 kΩ', 13, 'middle', 'bold')
+line([(800, 690), (990, 690), (990, 530), p31]); dot(840, 690)
 netlabel(918, 682, 'FB_ADC', '#2a9d3a')
-resistor_v(840, 690, 780, dash='6 4'); gnd(840, 780)
-text(826, 742, 'R2', 13, 'end', 'bold'); text(826, 758, '10 kΩ', 12, 'end'); text(826, 774, 'DNP', 11, 'end', color='#b00')
-cap_v(900, 690, 780, dash='6 4'); gnd(900, 780)
-text(922, 732, 'C2 100 nF', 12); text(922, 748, 'DNP', 11, color='#b00')
+resistor_v(840, 690, 780); gnd(840, 780)
+text(826, 742, 'R2', 13, 'end', 'bold'); text(826, 758, '11 kΩ', 12, 'end')
 
 # ---------------- Notes ----------------
 ny = 830
@@ -162,8 +156,8 @@ notes = [
  'All grounds are one net: supply −, servo brown, INA219 GND, Pico GND/AGND. Without it the PWM and ADC have no reference.',
  'Servo power never touches the Pico (not VBUS, not VSYS). The Pico runs from USB; the servo runs from V1.',
  'INA219 is high side: shunt sits between V1+ and servo V+, so it measures the servo’s supply current only.',
- 'Fit R2 only if FB measures above 3.0 V at either end of travel: then R1 = 10 kΩ, R2 = 10 kΩ (FB halved, set FEEDBACK_DIVIDER = 2).',
- 'Dashed = optional / do not populate (DNP) unless needed.',
+ 'R1/R2 11 kΩ divider halves the pot voltage, so GP26 stays well under 3.3 V; firmware multiplies back (FEEDBACK_DIVIDER = 2.0).',
+ 'No bulk capacitor on this build. Add 470–1000 µF across SERVO_V+ and GND only if the Pico resets or SERVO_V+ drops below 4.7 V.',
 ]
 text(40, ny, 'Notes', 15, weight='bold')
 for i, n in enumerate(notes):
