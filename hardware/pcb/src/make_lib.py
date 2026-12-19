@@ -76,7 +76,7 @@ def pico_footprint():
         shape = 'rect' if n == 1 else 'oval'
         f += '  (pad "%d" thru_hole %s (at %.2f %.2f) (size 1.7 1.7) (drill 1.0) (layers "*.Cu" "*.Mask") (tstamp %s))\n' % (n, shape, x, y, u())
         lbl = PICO[n].replace('_ADC0','').replace('_OUT','')
-        if n in (17, 19, 20, 21, 22, 31, 36):
+        if n in (19, 20, 21, 22, 31, 36):
             tx = x + 1.6 if n <= 20 else x - 1.6   # inside the Pico outline
             just = 'left' if n <= 20 else 'right'
             f += '  (fp_text user "%s" (at %.2f %.2f) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12)) (justify %s)))\n' % (lbl, tx, y, just)

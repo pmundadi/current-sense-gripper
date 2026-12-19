@@ -34,7 +34,7 @@ PARTS = [
     ('U1', 'gripper:Pico_Socketed', 'Pico (on 2x 1x20 sockets)', 'gripper:RPi_Pico_Socket', (101.6, 104.14),
      {'3': 'GND', '8': 'GND', '13': 'GND', '18': 'GND', '23': 'GND', '28': 'GND', '33': 'GND', '38': 'GND',
       '36': '+3V3', '21': 'I2C_SDA', '22': 'I2C_SCL', '31': 'FB_ADC', '20': 'SERVO_PWM',
-      '19': 'ABORT_N', '17': 'LED_STATUS'}, False),
+      '19': 'ABORT_N'}, False),
     ('U2', 'gripper:INA219_Breakout', 'INA219 breakout, 0x40', 'Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical',
      (182.88, 63.5), {'1': '+3V3', '2': 'GND', '3': 'I2C_SCL', '4': 'I2C_SDA', '5': 'VSERVO', '6': 'VIN'}, False),
     ('J1', 'Connector:Screw_Terminal_01x02', 'Servo supply in 5-6 V', 'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal',
@@ -43,12 +43,7 @@ PARTS = [
      (254.0, 119.38), {'1': 'GND', '2': 'VSERVO', '3': 'SERVO_PWM', '4': 'FB_RAW'}, False),
     ('R1', 'Device:R', '11k', R_FP, (182.88, 147.32), {'1': 'FB_RAW', '2': 'FB_ADC'}, False),
     ('R2', 'Device:R', '11k', R_VFP, (203.2, 147.32), {'1': 'FB_ADC', '2': 'GND'}, False),
-    ('C2', 'Device:C', '100nF (DNP)', 'Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm', (223.52, 147.32), {'1': 'FB_ADC', '2': 'GND'}, True),
     ('SW1', 'Switch:SW_Push', 'ABORT', 'Button_Switch_THT:SW_PUSH_6mm', (40.64, 160.02), {'1': 'ABORT_N', '2': 'GND'}, False),
-    ('R5', 'Device:R', '330', R_VFP, (101.6, 154.94), {'1': 'LED_STATUS', '2': 'LED_STATUS_A'}, False),
-    ('D2', 'Device:LED', 'STATUS green', 'LED_THT:LED_D3.0mm', (127.0, 154.94), {'2': 'LED_STATUS_A', '1': 'GND'}, False),
-    ('R4', 'Device:R', '1k', R_FP, (220.98, 30.48), {'1': 'VIN', '2': 'PWR_LED_A'}, False),
-    ('D1', 'Device:LED', 'SERVO PWR red', 'LED_THT:LED_D3.0mm', (246.38, 30.48), {'2': 'PWR_LED_A', '1': 'GND'}, False),
     ('H1', 'Mechanical:MountingHole', 'M3', 'MountingHole:MountingHole_3.2mm_M3', (30.48, 76.2), {}, False),
     ('H2', 'Mechanical:MountingHole', 'M3', 'MountingHole:MountingHole_3.2mm_M3', (40.64, 76.2), {}, False),
     ('H3', 'Mechanical:MountingHole', 'M3', 'MountingHole:MountingHole_3.2mm_M3', (50.8, 76.2), {}, False),
@@ -63,10 +58,8 @@ NOTES = [
                     'then straight to the servo (no bulk capacitor). The Pico runs from USB only: VSYS/VBUS are not connected,\n'
                     'so the servo supply can never back-feed the Mac. All grounds are one net.'),
     ((88.9, 190.5), 'Feedback (white wire): FB_RAW -> R1 11k -> GP26/ADC0, R2 11k to GND.\n'
-                       'The divider halves the pot voltage: FEEDBACK_DIVIDER = 2.0 in firmware.\n'
-                       'C2 is an optional ADC filter, not fitted.'),
-    ((20.32, 142.24), 'Abort: GP14 to GND, internal pull-up (active low).\n'
-                      'Status LED on GP13 is extra (onboard GP25 LED still works).'),
+                       'The divider halves the pot voltage: FEEDBACK_DIVIDER = 2.0 in firmware.'),
+    ((20.32, 142.24), 'Abort (optional, S1 on the breadboard): GP14 to GND, internal pull-up (active low).'),
     ((160.02, 40.64), 'U2 is the Adafruit STEMMA QT INA219 in a 1x6 socket. Its header reads VIN+ VIN- SDA SCL GND VCC,\n'
                       'so it plugs in rotated 180 deg (body over the marked area). Check before plugging in.\n'
                       'A0/A1 open -> 0x40. 0.1 ohm shunt -> +/-3.2 A.'),

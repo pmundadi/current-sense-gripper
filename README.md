@@ -249,7 +249,7 @@ robotics-learning/
 5. **No indefinite hold.** `run` releases after `HOLD_MS`. Holding an object needs a new firmware `grip` command.
 6. **Close is a service, not an action.** It returns at once and the result comes on `grasp_state`. The standard ROS 2 way for a long task with feedback and cancel is an action (`control_msgs/GripperCommand`); that is the upgrade path.
 7. **The ROS sim backend uses its own current scale** (712 mA at stall vs 610 mA in `sim_logger.py`).
-8. **PCB not ordered.** It has no reverse-polarity protection, and its status LED on GP13 isn't used by the firmware yet.
+8. **PCB not ordered.** It has no reverse-polarity protection.
 
 ---
 
